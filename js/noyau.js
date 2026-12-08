@@ -40,7 +40,7 @@ JN.U = {
 
 // Données des mondes (data/monde*.js)
 JN.Data = {
-  NB_MONDES: 3,
+  NB_MONDES: 6,
   monde: function (m) { return window.JN_DONNEES[m]; },
   graphemesJusque: function (m) {
     var r = [], i, j, g;
@@ -158,7 +158,8 @@ JN.Jeux = {
       ids = JN.Data.monde(monde).fr.jeux;
       for (i = 0; i < ids.length; i++) { j = JN.Jeux.trouver("fr", ids[i]); if (j) { r.push(j); } }
     } else {
-      for (i = 0; i < JN.Jeux.liste.length; i++) { if (JN.Jeux.liste[i].mat === "ma") { r.push(JN.Jeux.liste[i]); } }
+      ids = JN.Data.monde(monde).maths.liste;
+      for (i = 0; i < ids.length; i++) { j = JN.Jeux.trouver("ma", ids[i]); if (j) { r.push(j); } }
     }
     return r;
   }

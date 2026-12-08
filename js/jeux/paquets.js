@@ -6,9 +6,10 @@ JN.Maths = {
   paquets: function (n) {
     var t = JN.U.el("div", "tas"), dz = Math.floor(n / 10), u = n % 10, i, g, b, k;
     if (dz > 0) {
-      g = JN.U.el("div", ""); g.style.display = "inline-block"; g.style.verticalAlign = "middle"; g.style.margin = "0 16px";
-      for (i = 0; i < dz; i++) { b = JN.U.el("div", "barre"); for (k = 0; k < 10; k++) { b.appendChild(JN.U.el("span", "cube")); } g.appendChild(b); }
-      t.appendChild(g);
+      for (i = 0; i < dz; i++) {
+        if (i % 5 === 0) { g = JN.U.el("div", ""); g.style.display = "inline-block"; g.style.verticalAlign = "middle"; g.style.margin = "0 12px"; t.appendChild(g); }
+        b = JN.U.el("div", "barre"); for (k = 0; k < 10; k++) { b.appendChild(JN.U.el("span", "cube")); } g.appendChild(b);
+      }
     }
     if (u > 0 || n === 0) {
       g = JN.U.el("div", ""); g.style.display = "inline-block"; g.style.verticalAlign = "middle"; g.style.width = (u > 5 ? 5 : u) * 30 + 8 + "px"; g.style.minHeight = "34px";

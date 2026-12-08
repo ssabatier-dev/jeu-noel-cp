@@ -22,6 +22,9 @@ CONSIGNES = [
     ("bataille-plus", "Clique le plus grand"), ("bataille-moins", "Clique le plus petit"), ("marchande", "Paie le jouet"),
     ("hotte", "Ajoute ou enlève des cadeaux"), ("hotte-plus", "J'ajoute des cadeaux"), ("hotte-moins", "J'enlève des cadeaux"),
     ("hotte-dix", "Pour faire dix"),
+    ("lis", "Lis et trouve"), ("phrase", "Quelle phrase ?"), ("doubles-double", "Le double"), ("doubles-moitie", "La moitié"),
+    ("horloge", "Quelle heure est-il ?"), ("longueurs-long", "Clique le plus long"), ("longueurs-court", "Clique le plus court"),
+    ("longueurs-mesurer", "Quelle est la longueur ?"), ("droite", "Quel nombre est sur la droite ?"), ("problemes", "Lis, puis calcule"),
 ]
 
 def main():

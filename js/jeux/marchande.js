@@ -50,7 +50,7 @@
       }
       for (i = 0; i < q.pieces.length; i++) {
         (function (v) {
-          var b = JN.U.bouton("piece" + (v >= 5 ? " billet" + (v === 10 ? " b10" : "") : ""), v + " €", function () { ajouter(v); });
+          var b = JN.U.bouton("piece" + (v >= 5 ? " billet" + (v === 10 ? " b10" : (v === 20 ? " b20" : "")) : ""), v + " €", function () { ajouter(v); });
           if (v < 5) { b.style.backgroundImage = "url(img/ui/" + (v === 1 ? "piece1" : "piece5") + ".png)"; }
           boutons[v] = b; pieces.appendChild(b);
         })(q.pieces[i]);

@@ -25,7 +25,7 @@ JN.Nav = {
 JN.Ecrans = {
   // ---------- briques communes ----------
   carte: function (o) {
-    var b = JN.U.bouton("carte" + (o.petite ? " petite" : "") + (o.off ? " off" : ""), null, function () { if (!o.off && o.clic) { o.clic(); } });
+    var b = JN.U.bouton("carte" + (o.petite ? " petite" : "") + (o.mini ? " mini" : "") + (o.off ? " off" : ""), null, function () { if (!o.off && o.clic) { o.clic(); } });
     if (o.largeur) { b.style.width = o.largeur + "px"; }
     b.appendChild(JN.U.img(o.img, "", ""));
     b.appendChild(JN.U.el("span", "lib", o.lib));
@@ -99,13 +99,15 @@ JN.Ecrans = {
   // ---------- monde ----------
   monde: function (zone, p) {
     var rang = JN.U.el("div", "rang"), m;
-    JN.Ecrans.titre(zone, JN.Ecrans.nomMatiere(p.mat));
+    JN.Ecrans.titre(zone, JN.Ecrans.nomMatiere(p.mat) + " : quel monde ?");
     rang.style.marginTop = "26px";
     function une(m) {
       var ouvert = JN.Etoiles.mondeOuvert(p.mat, m), d = JN.Data.monde(m);
       var det = p.mat === "fr" ? d.fr.titre : d.maths.titre;
-      return JN.Ecrans.carte({ img: ouvert ? "img/ui/etoile.png" : "img/ui/cadenas.png", lib: "monde " + m, det: det, off: !ouvert, largeur: 200,
+      var c = JN.Ecrans.carte({ img: ouvert ? "img/ui/etoile.png" : "img/ui/cadenas.png", lib: String(m), det: det, off: !ouvert, largeur: 104, petite: true,
         clic: function () { JN.Nav.aller("jeux", { mat: p.mat, monde: m }); } });
+      c.getElementsByTagName("span")[0].style.fontSize = "46px"; c.getElementsByTagName("span")[1].style.fontSize = "15px";
+      return c;
     }
     for (m = 0; m < JN.Data.NB_MONDES; m++) { rang.appendChild(une(m)); }
     zone.appendChild(rang);
@@ -115,11 +117,11 @@ JN.Ecrans = {
   jeux: function (zone, p) {
     var rang = JN.U.el("div", "rang"), liste = JN.Jeux.duMonde(p.mat, p.monde), i;
     JN.Ecrans.titre(zone, "monde " + p.monde);
-    rang.style.marginTop = "22px";
+    rang.style.marginTop = liste.length > 5 ? "6px" : "22px";
     function un(j) {
       var tot = 0, k;
       for (k = 0; k < 3; k++) { tot += JN.Etoiles.obtenues(p.mat, p.monde, j.id, JN.Etoiles.NIVEAUX[k]); }
-      return JN.Ecrans.carte({ img: j.icone, lib: j.nom, det: tot + " / 9", petite: true,
+      return JN.Ecrans.carte({ img: j.icone, lib: j.nom, det: tot + " / 9", petite: true, mini: liste.length > 5,
         clic: function () { JN.Nav.aller("niveau", { mat: p.mat, monde: p.monde, jeu: j.id }); } });
     }
     for (i = 0; i < liste.length; i++) { rang.appendChild(un(liste[i])); }

@@ -17,10 +17,15 @@ JN.Jeux.ajouter({
     vis.style.marginTop = "10px"; vis.style.height = "170px";
     hotte.style.width = "70px"; hotte.style.height = "70px"; hotte.style.verticalAlign = "middle";
     vis.appendChild(hotte);
-    vis.appendChild(JN.Maths.cadeaux(q.a));
+    var gros = q.a > 20 || q.b > 20;
+    function objets(n) {
+      if (!gros) { return JN.Maths.cadeaux(n); }
+      var t = JN.U.el("span", "grand", String(n)); t.style.verticalAlign = "middle"; t.style.margin = "0 12px"; return t;
+    }
+    vis.appendChild(objets(q.a));
     signe = JN.U.el("span", "grand", q.mode === "-" ? "−" : "+"); signe.style.verticalAlign = "middle"; vis.appendChild(signe);
     if (q.mode === "10") { var qm = JN.U.el("span", "grand", "?"); qm.style.verticalAlign = "middle"; qm.style.margin = "0 10px"; vis.appendChild(qm); }
-    else { vis.appendChild(JN.Maths.cadeaux(q.b)); }
+    else { vis.appendChild(objets(q.b)); }
     zone.appendChild(vis);
     var bas = JN.U.el("div", "rang"); zone.appendChild(bas);
     var dire = function () { api.jouer(JN.Son.urlConsigne("hotte-" + (q.mode === "+" ? "plus" : (q.mode === "-" ? "moins" : "dix"))), function () {}); };

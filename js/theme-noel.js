@@ -17,7 +17,7 @@ JN.Theme = {
   // Décorations : 12 modèles x 4 variantes de couleur = 48 cadeaux différents.
   // Le cadeau numéro n est toujours le même modèle : jamais deux fois le même pour les mêmes étoiles.
   nbModeles: 12,
-  nbVariantes: 4,
+  nbVariantes: 12,
   imgDeco: function (modele, variante) { return "img/noel/deco-" + modele + "-" + variante + ".png"; },
   nomsDeco: ["une boule", "une boule bleue", "une boule dorée", "une guirlande", "une étoile", "un renne",
              "un bonhomme de neige", "un lutin", "un traîneau", "une cloche", "un sucre d'orge", "une chaussette"],

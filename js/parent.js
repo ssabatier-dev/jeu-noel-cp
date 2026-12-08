@@ -42,7 +42,7 @@ JN.Ecrans.parent = function (zone) {
     var t = document.createElement("table"), tr, th, td, m, n, j, jeux = {}, ids = [], k;
     t.className = "tab-etoiles";
     tr = document.createElement("tr"); th = JN.U.el("th", "", mat === "fr" ? "français" : "maths"); tr.appendChild(th);
-    for (m = 0; m < JN.Data.NB_MONDES; m++) { th = JN.U.el("th", "", "monde " + m + " (F/M/D)"); tr.appendChild(th); }
+    for (m = 0; m < JN.Data.NB_MONDES; m++) { th = JN.U.el("th", "", "m" + m); tr.appendChild(th); }
     t.appendChild(tr);
     var liste = [];
     for (m = 0; m < JN.Data.NB_MONDES; m++) {
@@ -79,22 +79,24 @@ JN.Ecrans.parent = function (zone) {
       rg.firstChild.style.fontSize = "28px"; rg.lastChild.style.fontSize = "28px";
       corps.appendChild(rg);
       [["mondeDebloqueFr", "français"], ["mondeDebloqueMa", "maths"]].forEach(function (cm) {
-        var l = JN.U.el("div", "rang"); var lab = JN.U.el("span", "sous", cm[1] + " : ouvert jusqu'au monde "); lab.style.fontSize = "22px"; l.appendChild(lab);
+        var l = JN.U.el("div", "rang"); var lab = JN.U.el("div", "sous", cm[1] + " : ouvert jusqu'au monde"); lab.style.fontSize = "22px"; l.appendChild(lab);
         var m2;
         for (m2 = 0; m2 < JN.Data.NB_MONDES; m2++) {
           (function (mm) {
             var b = JN.U.bouton("btn" + (r[cm[0]] === mm ? " sel" : ""), String(mm), function () { r[cm[0]] = mm; JN.Sauvegarde.sauver(); dessiner(); });
-            b.style.minHeight = "64px"; b.style.minWidth = "64px"; b.style.fontSize = "30px"; b.style.margin = "3px"; l.appendChild(b);
+            b.style.minHeight = "56px"; b.style.minWidth = "64px"; b.style.fontSize = "28px"; b.style.margin = "2px"; l.appendChild(b);
           })(m2);
         }
         corps.appendChild(l);
       });
       corps.appendChild(ligne("Stockage : " + JN.Sauvegarde.mode + ". Aucune donnée n'est envoyée sur internet."));
     } else if (onglet === "etoiles") {
-      var c1 = JN.U.el("div", "rang"); c1.style.marginTop = "6px";
-      c1.appendChild(tableauEtoiles("fr")); corps.appendChild(c1);
-      var c2 = JN.U.el("div", "rang"); c2.style.marginTop = "10px"; c2.appendChild(tableauEtoiles("ma")); corps.appendChild(c2);
-      corps.appendChild(ligne("F = facile, M = moyen, D = difficile. Total : " + JN.Etoiles.total() + " étoiles."));
+      var def = JN.U.el("div", ""); def.style.height = "280px"; def.style.overflowY = "auto"; def.style.webkitOverflowScrolling = "touch";
+      var c1 = JN.U.el("div", "rang"); c1.style.marginTop = "4px";
+      c1.appendChild(tableauEtoiles("fr")); def.appendChild(c1);
+      var c2 = JN.U.el("div", "rang"); c2.style.marginTop = "8px"; c2.appendChild(tableauEtoiles("ma")); def.appendChild(c2);
+      corps.appendChild(def);
+      corps.appendChild(ligne("m0 à m5 = les mondes. Dans chaque case : facile / moyen / difficile. Total : " + JN.Etoiles.total() + " étoiles."));
     } else if (onglet === "erreurs") {
       var lst = [], k;
       for (k in JN.etat.confusions) { var p = k.split("|"); lst.push({ mat: p[0], cible: p[1], choisi: p[2], n: JN.etat.confusions[k] }); }

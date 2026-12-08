@@ -273,6 +273,26 @@ def i_marchande(c):
 def i_hotte(c):
     c.poly([(26, 38), (102, 38), (118, 112), (10, 112)], R); c.ell(64, 36, 40, 12, '#c62828'); c.rect(10, 94, 118, 106, W)
     c.circ(40, 22, 14, Y); c.rect(32, 18, 48, 26, R); c.circ(88, 20, 12, B)
+def i_lis(c):
+    livre(c); c.line(40, 52, 56, 52, 4, K); c.line(40, 64, 56, 64, 4, K); c.line(72, 52, 88, 52, 4, K); c.line(72, 64, 88, 64, 4, K)
+def i_phrase(c):
+    c.rrect(10, 30, 118, 98, 10, W); c.rrect(10, 30, 118, 98, 10, W)
+    for y, x in ((46, 100), (62, 80), (78, 96)): c.line(22, y, x, y, 6, K)
+    c.ring(64, 64, 58, 4, K) if False else None
+def i_doubles(c):
+    c.circ(38, 64, 24, R); c.circ(90, 64, 24, R); c.circ(38, 64, 10, W); c.circ(90, 64, 10, W)
+def i_horloge(c):
+    horloge(c); c.line(64, 64, 64, 22, 6, K); c.line(64, 64, 90, 64, 8, R)
+def i_longueurs(c):
+    c.rect(8, 40, 120, 88, '#ffe082'); c.rect(8, 40, 120, 88, '#ffe082')
+    for x in range(14, 120, 12): c.line(x, 40, x, 58 if (x // 12) % 2 else 66, 3, K)
+def i_droite(c):
+    c.line(10, 80, 118, 80, 6, K); c.poly([(112, 68), (126, 80), (112, 92)], K)
+    for x in (22, 46, 70, 94): c.line(x, 70, x, 90, 4, K)
+    c.poly([(70, 30), (60, 8), (80, 8)], R) if False else c.poly([(46, 62), (36, 36), (56, 36)], R)
+def i_problemes(c):
+    c.circ(64, 64, 52, '#fff9c4'); c.ring(64, 64, 52, 5, O)
+    c.rect(58, 28, 70, 72, K); c.circ(64, 90, 8, K)
 def i_cubes(c):
     for p in ((20, 70), (62, 70), (41, 28)): c.rect(p[0], p[1], p[0] + 42, p[1] + 42, '#1976d2'); c.rect(p[0] + 4, p[1] + 4, p[0] + 38, p[1] + 38, '#42a5f5')
 def i_livre(c):
@@ -339,7 +359,21 @@ def fusee(c, stage):
     if stage == 0:
         c.poly([(64, 6), (90, 40), (90, 92), (38, 92), (38, 40)], '#e3e9ec'); c.poly([(38, 70), (14, 108), (38, 98)], '#e3e9ec'); c.poly([(90, 70), (114, 108), (90, 98)], '#e3e9ec'); c.circ(64, 62, 12, '#cfd8dc')
 
+def horloge(c):
+    c.circ(64, 64, 62, '#455a64'); c.circ(64, 64, 57, W)
+    for h in range(12):
+        t = math.radians(h * 30 - 90); c.line(64 + 46 * math.cos(t), 64 + 46 * math.sin(t), 64 + 54 * math.cos(t), 64 + 54 * math.sin(t), 4 if h % 3 else 6, K)
+    c.circ(64, 64, 4, K)
+
 def main(dest):
+    try:
+        import dessiner_mondes_3_5 as extra
+    except ImportError:
+        extra = None
+    if extra:
+        for nom, f in extra.MOTS.items():
+            c = C(); f(c); save(os.path.join(dest, "img", "mots", nom + ".png"), c.out())
+    c = C(256); horloge(c); save(os.path.join(dest, "img", "ui", "horloge.png"), c.out())
     img = lambda *p: os.path.join(dest, "img", *p)
     for nom, f in MOTS.items():
         c = C(); f(c); save(img("mots", nom + ".png"), c.out())
@@ -350,7 +384,8 @@ def main(dest):
     for v, nom in ((1, "piece1"), (5, "piece5")):
         c = C(); pieces(c, v); save(img("ui", nom + ".png"), c.out())
     jeux = dict(ecoute=i_ecoute, train=i_train, fusee=i_fusee, grille=i_grille, memory=i_memory, paquets=i_paquets, chemin=i_chemin,
-                bataille=i_bataille, marchande=i_marchande, hotte=i_hotte)
+                bataille=i_bataille, marchande=i_marchande, hotte=i_hotte,
+                lis=i_lis, phrase=i_phrase, doubles=i_doubles, horloge=i_horloge, longueurs=i_longueurs, droite=i_droite, problemes=i_problemes)
     for nom, f in jeux.items():
         c = C(); f(c); save(img("jeux", nom + ".png"), c.out())
     for k in range(4):
@@ -359,8 +394,9 @@ def main(dest):
         c = C(); fusee(c, k); save(img("ui", "fusee-%d.png" % k), c.out())
     for i, f in enumerate(DECOS):
         base = C(); f(base); a = base.out()
-        for v in range(4):
-            save(img("noel", "deco-%d-%d.png" % (i, v)), hue(a, v * 70) if v else a)
+        for v in range(12):   # 12 variantes de couleur par modèle : 12 x 12 = 144 décorations différentes
+            save(img("noel", "deco-%d-%d.png" % (i, v)), hue(a, v * 30) if v else a)
     print("images ok")
 
-main(sys.argv[1])
+if __name__ == '__main__':
+    main(sys.argv[1])
