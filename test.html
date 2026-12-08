@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Test de l'appareil</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* Mise en page volontairement très simple (flottants), sans flexbox, grille, variables,
+   animation ni image : l'affichage des résultats ne dépend pas de ce qui est testé. */
+html, body { margin: 0; padding: 0; background: #ffffff; color: #111111; font-family: Arial, Helvetica, sans-serif; }
+body { padding: 6px; }
+h1 { font-size: 24px; margin: 0 0 4px 0; }
+.intro { font-size: 15px; margin: 0 0 6px 0; }
+.tuile { float: left; width: 33.33%; box-sizing: border-box; -moz-box-sizing: border-box; padding: 4px; }
+.cadre { box-sizing: border-box; -moz-box-sizing: border-box; padding: 8px; min-height: 150px; border: 3px solid #000000; }
+.non  { background: #c62828; color: #ffffff; }
+.ok   { background: #2e7d32; color: #ffffff; }
+.warn { background: #ffc247; color: #000000; }
+.titre { font-size: 18px; font-weight: bold; }
+.res { font-size: 34px; font-weight: bold; margin: 2px 0; }
+.det { font-size: 14px; }
+.bouton { min-width: 90px; min-height: 80px; font-size: 20px; font-weight: bold; margin: 4px 4px 0 0; cursor: pointer; }
+.cache { display: none; }
+.hors { position: absolute; left: -9999px; top: 0; }
+.fin { clear: both; }
+.pied { font-size: 14px; margin-top: 8px; word-wrap: break-word; }
+pre { font-size: 14px; background: #eeeeee; padding: 6px; white-space: pre-wrap; border: 1px solid #888888; }
+
+/* mini-éléments des tests */
+#fx { position: relative; width: 100px; height: 24px; }
+#fx span { display: block; width: 30px; height: 20px; background: #ffffff; margin-right: 4px; }
+.piste { position: relative; width: 130px; height: 24px; background: #ffffff; }
+.balle { position: absolute; top: 2px; left: 0; width: 20px; height: 20px; background: #000000;
+  -webkit-animation: va 1s linear infinite alternate; animation: va 1s linear infinite alternate; }
+@-webkit-keyframes va { from { left: 0; } to { left: 100px; } }
+@keyframes va { from { left: 0; } to { left: 100px; } }
+</style>
+</head>
+<body>
+
+<h1>Test de l'appareil (parents)</h1>
+<p class="intro">Vert = ça marche. Rouge = ça ne marche pas. Orange = à vérifier ou information.
+Fais défiler la page avec la molette. Note ou photographie le résumé en bas.</p>
+
+<noscript><p style="background:#c62828;color:#fff;font-size:24px;padding:8px">JavaScript est coupé : rien ne marchera.</p></noscript>
+
+<div class="tuile"><div class="cadre non" id="c-moteur"><div class="titre" id="t-moteur">Moteur JavaScript</div><div class="res" id="r-moteur">NON</div><div class="det" id="d-moteur">Le script ne s'est pas lancé.</div></div></div>
+
+<div class="tuile"><div class="cadre non" id="c-fen"><div class="titre" id="t-fen">Taille de la fenêtre</div><div class="res" id="r-fen">NON</div><div class="det" id="d-fen">Le script ne s'est pas lancé.</div></div></div>
+
+<div class="tuile"><div class="cadre non" id="c-png"><div class="titre" id="t-png">Image PNG</div><div class="res" id="r-png">NON</div><div class="det" id="d-png">Le script ne s'est pas lancé.</div><img id="img-png" width="64" height="64" alt="" style="margin-top:4px;background:#ffffff"></div></div>
+
+<div class="tuile"><div class="cadre non" id="c-svg"><div class="titre" id="t-svg">Image SVG</div><div class="res" id="r-svg">NON</div><div class="det" id="d-svg">Le script ne s'est pas lancé.</div><img id="img-svg" width="64" height="64" alt="" style="margin-top:4px;background:#ffffff"></div></div>
+
+<div class="tuile"><div class="cadre non" id="c-son"><div class="titre" id="t-son">Son MP3</div><div class="res" id="r-son">NON</div><div class="det" id="d-son">Le script ne s'est pas lancé.</div>
+  <button type="button" class="bouton" id="btn-son">Jouer le son</button>
+  <span id="rep-son" class="cache"><button type="button" class="bouton" id="btn-son-oui">J'entends</button><button type="button" class="bouton" id="btn-son-non">Rien</button></span>
+</div></div>
+
+<div class="tuile"><div class="cadre non" id="c-flex"><div class="titre" id="t-flex">Flexbox</div><div class="res" id="r-flex">NON</div><div class="det" id="d-flex">Le script ne s'est pas lancé.</div>
+  <div id="fx"><span id="fx1"></span><span id="fx2"></span></div></div></div>
+
+<div class="tuile"><div class="cadre non" id="c-anim"><div class="titre" id="t-anim">Animation CSS</div><div class="res" id="r-anim">NON</div><div class="det" id="d-anim">Le script ne s'est pas lancé.</div>
+  <div class="piste"><div class="balle" id="balle"></div></div></div></div>
+
+<div class="tuile"><div class="cadre non" id="c-css"><div class="titre" id="t-css">CSS moderne (info)</div><div class="res" id="r-css">NON</div><div class="det" id="d-css">Le script ne s'est pas lancé.</div></div></div>
+
+<div class="tuile"><div class="cadre non" id="c-ls"><div class="titre" id="t-ls">Mémoire : localStorage</div><div class="res" id="r-ls">NON</div><div class="det" id="d-ls">Le script ne s'est pas lancé.</div></div></div>
+
+<div class="tuile"><div class="cadre non" id="c-ck"><div class="titre" id="t-ck">Mémoire : cookie</div><div class="res" id="r-ck">NON</div><div class="det" id="d-ck">Le script ne s'est pas lancé.</div></div></div>
+
+<div class="tuile"><div class="cadre non" id="c-pers"><div class="titre" id="t-pers">Mémoire après extinction</div><div class="res" id="r-pers">NON</div><div class="det" id="d-pers">Le script ne s'est pas lancé.</div></div></div>
+
+<div class="tuile"><div class="cadre warn" id="c-aide"><div class="titre">Test d'extinction</div><div class="det">1. Ouvre cette page (compteur à 1).<br>2. Ferme le navigateur ou éteins l'appareil.<br>3. Rallume, rouvre cette page.<br>« Mémoire après extinction » doit devenir vert.</div>
+  <button type="button" class="bouton" id="btn-raz">Remettre à zéro</button></div></div>
+
+<div class="fin"></div>
+
+<div class="pied">
+  <b>Navigateur (navigator.userAgent) :</b>
+  <div id="ua" style="font-size:16px;background:#eeeeee;padding:4px;border:1px solid #888888">?</div>
+  <b>Résumé à noter ou photographier :</b>
+  <pre id="rapport">(vide)</pre>
+</div>
+
+<script>
+// ES5 uniquement : pas de let/const, de fonctions fléchées, de fetch ni de Promise.
+(function () {
+  var TITRES = {}, ORDRE = ["moteur", "fen", "png", "svg", "son", "flex", "anim", "css", "ls", "ck", "pers"];
+  var ETATS = {};
+
+  function el(id) { return document.getElementById(id); }
+  function texte(noeud, s) {
+    while (noeud.firstChild) { noeud.removeChild(noeud.firstChild); }
+    noeud.appendChild(document.createTextNode(s));
+  }
+  function z(n) { return (n < 10 ? "0" : "") + n; }
+  function dateTxt() {
+    var d = new Date();
+    return z(d.getDate()) + "/" + z(d.getMonth() + 1) + " " + z(d.getHours()) + ":" + z(d.getMinutes());
+  }
+
+  // Fixe le résultat d'une tuile : e = "ok" | "non" | "warn"
+  function etat(id, e, res, det) {
+    var c = el("c-" + id);
+    if (!c) { return; }
+    c.className = "cadre " + e;
+    texte(el("r-" + id), res);
+    texte(el("d-" + id), det || "");
+    ETATS[id] = res + (det ? " (" + det + ")" : "");
+    rapport();
+  }
+  function rapport() {
+    var t = "", i;
+    for (i = 0; i < ORDRE.length; i++) {
+      var id = ORDRE[i];
+      t += TITRES[id] + " : " + (ETATS[id] || "pas de réponse") + "\n";
+    }
+    t += "Date du test : " + dateTxt();
+    texte(el("rapport"), t);
+  }
+  for (var k = 0; k < ORDRE.length; k++) { TITRES[ORDRE[k]] = el("t-" + ORDRE[k]).firstChild.nodeValue; }
+  texte(el("ua"), navigator.userAgent || "inconnu");
+
+  // 1. Moteur : si ce code tourne, l'ES5 de base marche. On note aussi ce qui manque.
+  function essaie(code) { try { return !!(new Function(code))(); } catch (e) { return false; } }
+  var es6 = essaie("var f = (a) => a; let b = 1; return f(b) === 1;");
+  var prom = (typeof window.Promise !== "undefined");
+  var ftc = (typeof window.fetch !== "undefined");
+  var json = (typeof window.JSON !== "undefined");
+  etat("moteur", "ok", "OK",
+    "ES5 oui · ES6 " + (es6 ? "oui" : "non") + " · Promise " + (prom ? "oui" : "non") +
+    " · fetch " + (ftc ? "oui" : "non") + " · JSON " + (json ? "oui" : "non"));
+
+  // 2. Taille de la fenêtre (cible : au moins 800 x 450)
+  function taille() {
+    var de = document.documentElement;
+    var w = window.innerWidth || de.clientWidth, h = window.innerHeight || de.clientHeight;
+    var s = window.screen ? (screen.width + " x " + screen.height) : "?";
+    var bon = (w >= 800 && h >= 450);
+    etat("fen", bon ? "ok" : "warn", w + " x " + h,
+      (bon ? "" : "Plus petit que 800 x 450. ") + "écran " + s + " · zoom " + (window.devicePixelRatio || "?"));
+  }
+  taille();
+  window.onresize = taille;
+
+  // 3 et 4. Images PNG et SVG (chemins relatifs, comme le futur jeu)
+  function testImage(id, src) {
+    var img = el("img-" + id), fini = false;
+    function fin(e, r, d) { if (fini) { return; } fini = true; etat(id, e, r, d); }
+    img.onload = function () { fin("ok", "OK", "L'image s'affiche : tu vois un carré avec un rond blanc."); };
+    img.onerror = function () { fin("non", "NON", "L'image ne se charge pas."); };
+    setTimeout(function () { fin("non", "NON", "Pas de réponse après 5 secondes."); }, 5000);
+    img.src = src;
+  }
+  etat("png", "warn", "...", "Chargement");
+  etat("svg", "warn", "...", "Chargement");
+  testImage("png", "img/test.png");
+  testImage("svg", "img/test.svg");
+
+  // 5. Son MP3 : il faut cliquer, puis dire si on entend un bip doux
+  var cp = "inconnu";
+  try {
+    var a0 = document.createElement("audio");
+    if (a0.canPlayType) { cp = a0.canPlayType("audio/mpeg") || "non"; }
+  } catch (e0) {}
+  etat("son", "warn", "À ESSAYER", "Clique sur « Jouer le son ». Le navigateur dit : MP3 = " + cp);
+  function repSon(visible) { el("rep-son").className = visible ? "" : "cache"; }
+  el("btn-son").onclick = function () {
+    repSon(false);
+    try {
+      var a = window.Audio ? new Audio() : document.createElement("audio");
+      if (!a.play) { etat("son", "non", "NON", "Pas de lecteur audio dans ce navigateur."); return; }
+      a.onerror = function () {
+        etat("son", "non", "NON", "Erreur audio, code " + (a.error ? a.error.code : "?") + ". MP3 = " + cp);
+        repSon(false);
+      };
+      a.onplaying = function () { etat("son", "warn", "ÉCOUTE", "Tu entends un petit bip ?"); repSon(true); };
+      a.src = "son/test.mp3";
+      var p = a.play();
+      if (p && p.then) {
+        p.then(null, function (er) {
+          etat("son", "non", "NON", "Lecture refusée : " + (er && er.name ? er.name : "?"));
+        });
+      }
+      // Certains moteurs n'envoient pas « playing » : on propose quand même de répondre.
+      setTimeout(function () { repSon(true); }, 1500);
+    } catch (e1) {
+      etat("son", "non", "NON", "Erreur : " + e1);
+    }
+  };
+  el("btn-son-oui").onclick = function () { etat("son", "ok", "OK", "Le bip est entendu. MP3 = " + cp); repSon(false); };
+  el("btn-son-non").onclick = function () { etat("son", "non", "NON", "Rien entendu (vérifie le volume, puis réessaie). MP3 = " + cp); repSon(false); };
+
+  // 6. Flexbox : deux blocs empilés par défaut ; s'ils passent côte à côte, flex marche
+  (function () {
+    var c = el("fx"), a = el("fx1"), b = el("fx2"), vals = ["flex", "-webkit-flex", "-webkit-box", "-ms-flexbox"], i, trouve = null;
+    for (i = 0; i < vals.length; i++) {
+      c.style.display = "block";
+      c.style.display = vals[i];
+      if (c.style.display === vals[i] && b.offsetLeft > a.offsetLeft + 5) { trouve = vals[i]; break; }
+    }
+    c.style.display = trouve || "block";
+    if (trouve) { etat("flex", "ok", "OK", "Marche avec display: " + trouve); }
+    else { etat("flex", "non", "NON", "Pas de flexbox : on utilisera des flottants."); }
+  })();
+
+  // 7. Animation CSS : on lit la position de la balle à deux instants
+  function gauche() {
+    var b = el("balle"), v;
+    try { v = (window.getComputedStyle ? getComputedStyle(b, null).left : b.currentStyle.left); } catch (e) { v = "x"; }
+    return parseFloat(v);
+  }
+  etat("anim", "warn", "...", "Mesure en cours");
+  setTimeout(function () {
+    var g1 = gauche();
+    setTimeout(function () {
+      var g2 = gauche();
+      if (g1 === g1 && g2 === g2 && g1 !== g2) { etat("anim", "ok", "OK", "La balle noire bouge."); }
+      else { etat("anim", "non", "NON", "La balle ne bouge pas : on coupera les animations."); }
+    }, 300);
+  }, 300);
+
+  // 8. CSS moderne : seulement une information (le jeu n'en dépend pas)
+  (function () {
+    var g = document.createElement("div"), x = document.createElement("span"), y = document.createElement("span"), grille = false;
+    g.className = "hors";
+    x.style.cssText = "display:block;width:30px;height:10px";
+    y.style.cssText = "display:block;width:30px;height:10px";
+    g.appendChild(x); g.appendChild(y); document.body.appendChild(g);
+    g.style.display = "grid"; g.style.gridTemplateColumns = "30px 30px";
+    if (g.style.display === "grid" && y.offsetLeft > x.offsetLeft + 5) { grille = true; }
+    document.body.removeChild(g);
+    var vars = false;
+    try { vars = !!(window.CSS && CSS.supports && CSS.supports("color", "var(--a)")); } catch (e) {}
+    etat("css", "warn", "INFO", "grille CSS " + (grille ? "oui" : "non") + " · variables CSS " + (vars ? "oui" : "non") +
+      " (le jeu n'en utilisera pas)");
+  })();
+
+  // 9 et 10. Écriture puis relecture : localStorage et cookie
+  function lsGet() { return localStorage.getItem("tst-noel"); }
+  function lsSet(v) { localStorage.setItem("tst-noel", v); }
+  function ckSet(n, v, jours) {
+    var d = new Date(); d.setTime(d.getTime() + jours * 86400000);
+    document.cookie = n + "=" + encodeURIComponent(v) + "; expires=" + d.toUTCString() + "; path=/";
+  }
+  function ckGet(n) {
+    var l = document.cookie.split("; "), i, p;
+    for (i = 0; i < l.length; i++) {
+      p = l[i].split("=");
+      if (p[0] === n) { return decodeURIComponent(p.slice(1).join("=")); }
+    }
+    return null;
+  }
+  var lsOk = false, ckOk = false;
+  try {
+    localStorage.setItem("tst-essai", "abc");
+    lsOk = (localStorage.getItem("tst-essai") === "abc");
+    localStorage.removeItem("tst-essai");
+  } catch (e2) { lsOk = false; }
+  if (lsOk) { etat("ls", "ok", "OK", "Écriture et relecture réussies."); }
+  else { etat("ls", "non", "NON", "localStorage indisponible : le jeu utilisera le cookie."); }
+  try { ckSet("tst-essai", "abc", 1); ckOk = (ckGet("tst-essai") === "abc"); } catch (e3) { ckOk = false; }
+  if (ckOk) { etat("ck", "ok", "OK", "Écriture et relecture réussies."); }
+  else { etat("ck", "non", "NON", "Cookie indisponible."); }
+
+  // 11. Mémoire après extinction : un compteur d'ouvertures et de « sessions ».
+  // Une session = une ouverture après fermeture du navigateur (sessionStorage perdu).
+  var nouvelle = true;
+  try {
+    if (window.sessionStorage) {
+      if (sessionStorage.getItem("tst-sess")) { nouvelle = false; } else { sessionStorage.setItem("tst-sess", "1"); }
+    }
+  } catch (e4) {}
+  function compter(get, set) {
+    var v = null, o = 0, s = 0, p = dateTxt(), t;
+    try { v = get(); } catch (e5) { v = null; }
+    if (v) { t = v.split("|"); o = parseInt(t[0], 10) || 0; s = parseInt(t[1], 10) || 0; p = t[2] || p; }
+    o++; if (nouvelle) { s++; }
+    try { set(o + "|" + s + "|" + p); } catch (e6) { return null; }
+    return { o: o, s: s, p: p };
+  }
+  var rl = lsOk ? compter(lsGet, lsSet) : null;
+  var rc = ckOk ? compter(function () { return ckGet("tst-noel"); }, function (v) { ckSet("tst-noel", v, 365); }) : null;
+  function resume(r, nom) { return r ? (nom + " : " + r.o + " ouverture(s), " + r.s + " session(s), depuis " + r.p) : (nom + " : indisponible"); }
+  var det = resume(rl, "localStorage") + " · " + resume(rc, "cookie");
+  if (!rl && !rc) { etat("pers", "non", "PERDU", "Aucune mémoire disponible."); }
+  else if ((rl && rl.s >= 2) || (rc && rc.s >= 2)) { etat("pers", "ok", "CONSERVÉ", det); }
+  else { etat("pers", "warn", "À VÉRIFIER", "Éteins puis rallume, et rouvre cette page. " + det); }
+
+  el("btn-raz").onclick = function () {
+    try { localStorage.removeItem("tst-noel"); } catch (e7) {}
+    try { ckSet("tst-noel", "", -1); } catch (e8) {}
+    try { sessionStorage.removeItem("tst-sess"); } catch (e9) {}
+    location.reload();
+  };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# Ne jamais publier les notes privées ni le cahier des charges
+notes-privees/
+CAHIER-DES-CHARGES.md
+*.md
+!README.md
