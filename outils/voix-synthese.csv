@@ -1,0 +1,275 @@
+﻿fichier;texte parle
+son/consigne-ecoute.mp3;Écoute et trouve
+son/consigne-train.mp3;Remets les wagons dans l'ordre
+son/consigne-fusee.mp3;Trouve les lettres
+son/consigne-grille.mp3;Complète la grille
+son/consigne-memory.mp3;Trouve les paires
+son/consigne-paquets.mp3;Combien de cubes ?
+son/consigne-chemin.mp3;Quel nombre manque ?
+son/consigne-bataille.mp3;Clique le plus grand ou le plus petit
+son/consigne-bataille-plus.mp3;Clique le plus grand
+son/consigne-bataille-moins.mp3;Clique le plus petit
+son/consigne-marchande.mp3;Paie le jouet
+son/consigne-hotte.mp3;Ajoute ou enlève des cadeaux
+son/consigne-hotte-plus.mp3;J'ajoute des cadeaux
+son/consigne-hotte-moins.mp3;J'enlève des cadeaux
+son/consigne-hotte-dix.mp3;Pour faire dix
+son/consigne-lis.mp3;Lis et trouve
+son/consigne-phrase.mp3;Quelle phrase ?
+son/consigne-doubles-double.mp3;Le double
+son/consigne-doubles-moitie.mp3;La moitié
+son/consigne-horloge.mp3;Quelle heure est-il ?
+son/consigne-longueurs-long.mp3;Clique le plus long
+son/consigne-longueurs-court.mp3;Clique le plus court
+son/consigne-longueurs-mesurer.mp3;Quelle est la longueur ?
+son/consigne-droite.mp3;Quel nombre est sur la droite ?
+son/consigne-problemes.mp3;Lis, puis calcule
+son/lettre-a.mp3;a
+son/lettre-e-aigu.mp3;é
+son/lettre-i.mp3;i
+son/lettre-o.mp3;o
+son/lettre-l.mp3;leu
+son/lettre-r.mp3;reu
+son/lettre-u.mp3;u
+son/lettre-e.mp3;eu
+son/lettre-f.mp3;feu
+son/lettre-j.mp3;jeu
+son/lettre-ou.mp3;ou
+son/lettre-v.mp3;veu
+son/lettre-p.mp3;peu
+son/lettre-es.mp3;è
+son/lettre-et.mp3;é
+son/mot-velo.mp3;vélo
+son/syl-ve-aigu.mp3;vé
+son/syl-lo.mp3;lo
+son/mot-jupe.mp3;jupe
+son/syl-ju.mp3;ju
+son/syl-pe.mp3;pe
+son/mot-poule.mp3;poule
+son/syl-pou.mp3;pou
+son/syl-le.mp3;le
+son/mot-pile.mp3;pile
+son/syl-pi.mp3;pi
+son/mot-fee.mp3;fée
+son/syl-fe-aigue.mp3;fée
+son/mot-olive.mp3;olive
+son/syl-o.mp3;o
+son/syl-li.mp3;li
+son/syl-ve.mp3;ve
+son/mot-rue.mp3;rue
+son/syl-rue.mp3;rue
+son/mot-joue.mp3;joue
+son/syl-joue.mp3;joue
+son/mot-four.mp3;four
+son/syl-four.mp3;four
+son/mot-loupe.mp3;loupe
+son/syl-lou.mp3;lou
+son/mot-livre.mp3;livre
+son/syl-vre.mp3;vre
+son/lettre-m.mp3;meu
+son/lettre-t.mp3;teu
+son/lettre-ch.mp3;cheu
+son/lettre-b.mp3;beu
+son/lettre-n.mp3;neu
+son/lettre-e-grave.mp3;è
+son/lettre-e-circ.mp3;è
+son/lettre-e-trema.mp3;è
+son/lettre-d.mp3;deu
+son/lettre-au.mp3;o
+son/lettre-eau.mp3;o
+son/lettre-on.mp3;on
+son/lettre-om.mp3;on
+son/lettre-eu.mp3;eu
+son/mot-moto.mp3;moto
+son/syl-mo.mp3;mo
+son/syl-to.mp3;to
+son/mot-tomate.mp3;tomate
+son/syl-ma.mp3;ma
+son/syl-te.mp3;te
+son/mot-vache.mp3;vache
+son/syl-va.mp3;va
+son/syl-che.mp3;che
+son/mot-bebe.mp3;bébé
+son/syl-be-aigu.mp3;bé
+son/mot-banane.mp3;banane
+son/syl-ba.mp3;ba
+son/syl-na.mp3;na
+son/syl-ne.mp3;ne
+son/mot-lune.mp3;lune
+son/syl-lu.mp3;lu
+son/mot-domino.mp3;domino
+son/syl-do.mp3;do
+son/syl-mi.mp3;mi
+son/syl-no.mp3;no
+son/mot-ballon.mp3;ballon
+son/syl-bal.mp3;bal
+son/syl-lon.mp3;lon
+son/mot-pompe.mp3;pompe
+son/syl-pom.mp3;pom
+son/mot-feu.mp3;feu
+son/syl-feu.mp3;feu
+son/mot-chapeau.mp3;chapeau
+son/syl-cha.mp3;cha
+son/syl-peau.mp3;peau
+son/mot-chevre.mp3;chèvre
+son/syl-che-grave.mp3;chè
+son/mot-robot.mp3;robot
+son/syl-ro.mp3;ro
+son/syl-bot.mp3;bot
+son/mot-bateau.mp3;bateau
+son/syl-teau.mp3;teau
+son/mot-mouton.mp3;mouton
+son/syl-mou.mp3;mou
+son/syl-ton.mp3;ton
+son/mot-melon.mp3;melon
+son/syl-me.mp3;me
+son/mot-cheval.mp3;cheval
+son/syl-val.mp3;val
+son/lettre-s.mp3;seu
+son/lettre-an.mp3;an
+son/lettre-am.mp3;an
+son/lettre-en.mp3;an
+son/lettre-em.mp3;an
+son/lettre-c.mp3;keu
+son/lettre-g.mp3;gueu
+son/lettre-in.mp3;hein
+son/lettre-im.mp3;hein
+son/lettre-un.mp3;un
+son/lettre-um.mp3;un
+son/lettre-ph.mp3;feu
+son/mot-sapin.mp3;sapin
+son/syl-sa.mp3;sa
+son/syl-pin.mp3;pin
+son/mot-souris.mp3;souris
+son/syl-sou.mp3;sou
+son/syl-ris.mp3;ris
+son/mot-rose.mp3;rose
+son/syl-se.mp3;se
+son/mot-cerise.mp3;cerise
+son/syl-ce.mp3;ce
+son/syl-ri.mp3;ri
+son/mot-citron.mp3;citron
+son/syl-ci.mp3;ci
+son/syl-tron.mp3;tron
+son/mot-canard.mp3;canard
+son/syl-ca.mp3;ca
+son/syl-nard.mp3;nard
+son/mot-camion.mp3;camion
+son/syl-mion.mp3;mion
+son/mot-girafe.mp3;girafe
+son/syl-gi.mp3;gi
+son/syl-ra.mp3;ra
+son/syl-fe.mp3;fe
+son/mot-lapin.mp3;lapin
+son/syl-la.mp3;la
+son/mot-dauphin.mp3;dauphin
+son/syl-dau.mp3;dau
+son/syl-phin.mp3;phin
+son/mot-orange.mp3;orange
+son/syl-ran.mp3;ran
+son/syl-ge.mp3;ge
+son/mot-lampe.mp3;lampe
+son/syl-lam.mp3;lam
+son/lettre-z.mp3;zeu
+son/lettre-oi.mp3;oua
+son/lettre-gn.mp3;gneu
+son/lettre-k.mp3;keu
+son/lettre-q.mp3;keu
+son/lettre-ti.mp3;si
+son/lettre-ai.mp3;è
+son/lettre-ei.mp3;è
+son/lettre-er.mp3;é
+son/lettre-ez.mp3;é
+son/lettre-ill.mp3;yeu
+son/lettre-ail.mp3;aïe
+son/lettre-eil.mp3;èye
+son/lettre-ouil.mp3;ouye
+son/lettre-euil.mp3;euye
+son/lettre-aill.mp3;aïe
+son/lettre-eill.mp3;èye
+son/lettre-ouill.mp3;ouye
+son/lettre-euill.mp3;euye
+son/lettre-oin.mp3;ouin
+son/lettre-ouin.mp3;ouin
+son/mot-maison.mp3;maison
+son/syl-mai.mp3;mai
+son/syl-son.mp3;son
+son/mot-oiseau.mp3;oiseau
+son/syl-oi.mp3;oi
+son/syl-seau.mp3;seau
+son/mot-etoile.mp3;étoile
+son/syl-e-aigu.mp3;é
+son/syl-toi.mp3;toi
+son/mot-montagne.mp3;montagne
+son/syl-mon.mp3;mon
+son/syl-ta.mp3;ta
+son/syl-gne.mp3;gne
+son/mot-champignon.mp3;champignon
+son/syl-cham.mp3;cham
+son/syl-gnon.mp3;gnon
+son/mot-raisin.mp3;raisin
+son/syl-rai.mp3;rai
+son/syl-sin.mp3;sin
+son/mot-fraise.mp3;fraise
+son/syl-frai.mp3;frai
+son/mot-balai.mp3;balai
+son/syl-lai.mp3;lai
+son/mot-bouteille.mp3;bouteille
+son/syl-bou.mp3;bou
+son/syl-teille.mp3;teille
+son/mot-soleil.mp3;soleil
+son/syl-so.mp3;so
+son/syl-leil.mp3;leil
+son/mot-abeille.mp3;abeille
+son/syl-a.mp3;a
+son/syl-beille.mp3;beille
+son/mot-kangourou.mp3;kangourou
+son/syl-kan.mp3;kan
+son/syl-gou.mp3;gou
+son/syl-rou.mp3;rou
+son/lettre-ain.mp3;hein
+son/lettre-ein.mp3;hein
+son/lettre-ym.mp3;hein
+son/lettre-yn.mp3;hein
+son/lettre-ui.mp3;ui
+son/lettre-y.mp3;i
+son/lettre-c-cedille.mp3;seu
+son/lettre-sc.mp3;seu
+son/lettre-oei.mp3;eu
+son/lettre-oeu.mp3;eu
+son/lettre-ien.mp3;ien
+son/lettre-x.mp3;kseu
+son/lettre-w.mp3;ou
+son/mot-pain.mp3;pain
+son/syl-pain.mp3;pain
+son/mot-main.mp3;main
+son/syl-main.mp3;main
+son/mot-chien.mp3;chien
+son/syl-chien.mp3;chien
+son/mot-fruit.mp3;fruit
+son/syl-fruit.mp3;fruit
+son/mot-coeur.mp3;cœur
+son/syl-coeur.mp3;cœur
+son/mot-oeuf.mp3;œuf
+son/syl-oeuf.mp3;œuf
+son/mot-xylophone.mp3;xylophone
+son/syl-xy.mp3;xy
+son/syl-pho.mp3;pho
+son/mot-wagon.mp3;wagon
+son/syl-wa.mp3;wa
+son/syl-gon.mp3;gon
+son/mot-kiwi.mp3;kiwi
+son/syl-ki.mp3;ki
+son/syl-wi.mp3;wi
+son/mot-train.mp3;train
+son/syl-train.mp3;train
+son/mot-sirene.mp3;sirène
+son/syl-si.mp3;si
+son/syl-re-grave.mp3;rè
+son/mot-dinosaure.mp3;dinosaure
+son/syl-di.mp3;di
+son/syl-saure.mp3;saure
+son/lettre-ge.mp3;jeu
+son/lettre-gue.mp3;gueu
+son/lettre-ce.mp3;seu
+son/lettre-que.mp3;keu

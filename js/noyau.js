@@ -107,6 +107,7 @@ JN.Data = {
 JN.Son = {
   courant: null,
   manquants: {},
+  versWav: {},
   CORR: { "é": "e-aigu", "è": "e-grave", "ê": "e-circ", "ë": "e-trema", "ç": "c-cedille", "œ": "oe", "à": "a-grave", "ù": "u-grave",
           "â": "a-circ", "î": "i-circ", "ô": "o-circ", "û": "u-circ", "ï": "i-trema" },
   slug: function (t) {
@@ -134,8 +135,16 @@ JN.Son = {
       a = window.Audio ? new Audio() : document.createElement("audio");
       if (!a.play) { manque(); return; }
       a.volume = 0.8;
-      a.onerror = manque;
-      a.src = url;
+      // un enregistrement .mp3 est prioritaire ; sinon on essaie le .wav de la voix de synthèse
+      var wav = url.replace(/\.mp3$/, ".wav");
+      if (wav === url || JN.Son.versWav[url]) { a.onerror = manque; }
+      else {
+        a.onerror = function () {
+          JN.Son.versWav[url] = true; a.onerror = manque; a.src = wav;
+          var p2 = a.play(); if (p2 && p2.then) { p2.then(null, function () {}); }
+        };
+      }
+      a.src = JN.Son.versWav[url] ? wav : url;
       JN.Son.courant = a;
       var p = a.play();
       if (p && p.then) { p.then(null, function () {}); }
