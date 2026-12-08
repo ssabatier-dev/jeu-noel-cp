@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Le jeu de Noël</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="scene">
+  <div id="lateral">
+    <button type="button" class="btn-lat" id="b-maison"><img src="img/ui/maison.png" alt="maison"></button>
+    <button type="button" class="btn-lat" id="b-retour"><img src="img/ui/retour.png" alt="retour"></button>
+    <button type="button" class="btn-lat" id="b-son"><img src="img/ui/haut-parleur.png" alt="son"></button>
+    <div id="total"></div>
+  </div>
+  <div id="contenu"></div>
+  <div id="neige"></div>
+</div>
+<div id="erreur" style="position:fixed;left:0;bottom:0;background:#c62828;color:#fff;font:12px Arial;padding:2px 6px;display:none;z-index:99"></div>
+<noscript><p style="font-size:30px">Ce jeu a besoin de JavaScript.</p></noscript>
+
+<!-- Données des mondes (un fichier par monde : pour ajouter un monde, ajouter un fichier) -->
+<script src="data/monde0.js"></script>
+<script src="data/monde1.js"></script>
+<script src="data/monde2.js"></script>
+<!-- Thème : le seul fichier à changer pour changer d'ambiance -->
+<script src="js/theme-noel.js"></script>
+<script src="js/noyau.js"></script>
+<script src="js/sauvegarde.js"></script>
+<script src="js/etoiles.js"></script>
+<script src="js/partie.js"></script>
+<script src="js/jeux/ecoute.js"></script>
+<script src="js/jeux/train.js"></script>
+<script src="js/jeux/fusee.js"></script>
+<script src="js/jeux/grille.js"></script>
+<script src="js/jeux/memory.js"></script>
+<script src="js/jeux/paquets.js"></script>
+<script src="js/jeux/chemin.js"></script>
+<script src="js/jeux/bataille.js"></script>
+<script src="js/jeux/marchande.js"></script>
+<script src="js/jeux/hotte.js"></script>
+<script src="js/app.js"></script>
+<script src="js/sapin.js"></script>
+<script src="js/parent.js"></script>
+<script>
+window.onerror = function (msg, url, ligne) {
+  var e = document.getElementById("erreur");
+  if (e) { e.style.display = "block"; e.appendChild(document.createTextNode(msg + " (" + String(url).split("/").pop() + ":" + ligne + ") ")); }
+  return false;
+};
+JN_demarrer();
+</script>
+</body>
+</html>

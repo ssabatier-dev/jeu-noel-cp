@@ -1,5 +1,9 @@
-# Ne jamais publier les notes privées ni le cahier des charges
+# Ne jamais publier les notes privées, le cahier des charges, ni les enregistrements de voix par erreur
 notes-privees/
 CAHIER-DES-CHARGES.md
+enregistrements/
+sons-a-enregistrer.csv
+__pycache__/
 *.md
 !README.md
+!CREDITS.md
